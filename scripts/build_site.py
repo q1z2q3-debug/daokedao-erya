@@ -153,12 +153,24 @@ def build_pages(cnt, chs):
             '<div class="meta">十九篇 · 同义为训三篇 · 名物为训十六篇 · v%s</div>'
             '<p style="text-align:center;font-size:14px"><a href="intro.html">叙</a> · '
             '<a href="mulu.html">十九篇总目</a> · <a href="daihu.html">待补</a> · '
-            '已落 <em>%d</em> 课</p><hr><div class="toc">%s</div>') % (VER, cnt, recent)
+            '已落 <em>%d</em> 课</p>%s<hr><div class="toc">%s</div>') % (VER, cnt, apk_block(VER), recent)
     open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(
         SHELL.format(title='润泽说 道可道之尔雅', desc='十九篇逐篇读：以雅训通经',
                      canonical=SITE + '/', css=CSS, body=body,
                      foot='润泽说 道可道之尔雅 · v%s · CC BY-NC-SA 4.0' % VER))
     print('built %d ke; version %s' % (cnt, VER))
+
+def apk_block(ver):
+    """首页下载块：包在才出块（<!-- apk-dl:start --> 包住，灌 APK 资产时剥除）。"""
+    name = 'daokedao-erya-v%s.apk' % ver
+    path = os.path.join(DOCS, 'dl', name)
+    if not os.path.exists(path):
+        return ''
+    size = '%.1f MB' % (os.path.getsize(path) / 1048576.0)
+    return ('<!-- apk-dl:start --><p style="text-align:center;font-size:14px;margin:10px 0">'
+            '安卓版：<a href="dl/%s">下载 APK（%s，离线可读 · 零权限）</a></p><!-- apk-dl:end -->'
+            % (name, size))
+
 
 def main():
     cnt, chs = build_ke()
