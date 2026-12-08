@@ -1,4 +1,4 @@
-package __PACKAGE__;
+package com.runze.daokedaoerya;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;

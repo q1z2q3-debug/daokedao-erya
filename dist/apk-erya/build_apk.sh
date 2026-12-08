@@ -30,8 +30,16 @@ sed 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<ma
   --version-code "$CODE" --version-name "$NAME" build/res/resources.zip
 
 # 注意：JDK 17 的 javac 不接受 -bootclasspath 与 -target 11 并用，只用 -classpath
+# 源码占位符替换：模板 MainActivity 首行是 package __PACKAGE__，不替换则类名成
+# __PACKAGE__.MainActivity，Manifest 的 .MainActivity 指向不存在的类，安装后一开即闪退。
+rm -rf build/src && mkdir -p build/src && cp -r app/src/main/java/* build/src/
+{ grep -rl '__PACKAGE__' build/src 2>/dev/null || true; } | while read -r f; do
+  sed -i "s/__PACKAGE__/$PKG/g" "$f"
+done
+if [ -d "build/src/__PACKAGE__" ]; then echo "包名占位符未替换，拒绝出包" >&2; exit 1; fi
+
 javac -source 11 -target 11 -encoding UTF-8 -classpath "$JAR" \
-  -d build/classes $(find app/src/main/java -name '*.java')
+  -d build/classes $(find build/src -name '*.java')
 
 "$BT/d8" --lib "$JAR" --min-api 21 --release --output build/dex $(find build/classes -name '*.class')
 

@@ -1,3 +1,11 @@
+## v1.0.2　2026-12-08（6）　修闪退（包名占位符未替换）
+
+- 真因：模板 `MainActivity.java` 首行是 `package __PACKAGE__;`，出包时未替换，dex 里的类成了 `__PACKAGE__.MainActivity`，而 Manifest 声明 `com.runze.daokedaoerya.MainActivity` —— 类不存在，一开即 ClassNotFoundException 闪退。
+- 修法两层：其一，本仓源码与 `build.gradle`／`settings.gradle` 的占位符全部落实名；其二，`build_apk.sh` 出包前自动把 `__PACKAGE__` 替换为配置包名（源码先复制到 `build/src` 再编译），并加一道自检——替换后若仍存在 `__PACKAGE__` 目录即拒绝出包。
+- 验收加一门：`aapt2 dump badging` 的 `launchable-activity` 必须等于 `<package>.MainActivity`，且 `dexdump` 里必须有同名类。badging 只读 Manifest，不查 dex，故单看 badging 会漏过此错。
+- 包：`daokedao-erya-v1.0.2.apk`，versionCode 1002，2,739,174 B，SHA-256 `5dfba0a0b4ea0f8c98e5e724c6159cb8d053248c7c61f538cde1ffc1b6fb2396`；v1/v2/v3 三验皆过。
+- 旧包 v1.0.1（闪退版）已从 Release 与书库 `dl/` 撤下，不再提供下载。
+
 ## v1.0.1　2026-12-08（5）　入总站书目 · 出离线包
 
 - 入册总站书目第 26 号（字学分区），版次与站点同步。
