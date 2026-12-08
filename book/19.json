@@ -31,42 +31,42 @@
   },
   {
    "no": 5,
-   "name": "宫室",
+   "name": "释宫",
    "class": "名物",
    "num": "五",
    "count": null
   },
   {
    "no": 6,
-   "name": "器用",
+   "name": "释器",
    "class": "名物",
    "num": "六",
    "count": null
   },
   {
    "no": 7,
-   "name": "乐",
+   "name": "释乐",
    "class": "名物",
    "num": "七",
    "count": null
   },
   {
    "no": 8,
-   "name": "天",
+   "name": "释天",
    "class": "名物",
    "num": "八",
    "count": null
   },
   {
    "no": 9,
-   "name": "地",
+   "name": "释地",
    "class": "名物",
    "num": "九",
    "count": null
   },
   {
    "no": 10,
-   "name": "丘",
+   "name": "释丘",
    "class": "名物",
    "num": "十",
    "count": null
