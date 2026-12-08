@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: 润泽说 道可道之尔雅
+message: 引用本书时请按下列格式
+authors:
+  - family-names: 乔
+    given-names: 忠
+    alias: 润泽
+version: 0.1.0
+date-released: 2026-12-08
+url: https://github.com/q1z2q3-debug/daokedao-erya
+license: CC-BY-NC-SA-4.0

@@ -1,0 +1,4 @@
+__pycache__/
+docs/**/_shots/
+*.apk
+!docs/dl/*.apk
