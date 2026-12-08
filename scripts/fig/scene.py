@@ -402,9 +402,93 @@ def sc_chong(d):
     caption(d, 690, 96, '釋蟲第十五　據處立名', size=15)
     seal(d, 690, 290)
 
+def sc_yu(d):
+    """016 释鱼：一尾鱼，枕丁尾丙；四名递转。"""
+    # 鱼身
+    ink(d, [(120, 150), (200, 116), (300, 116), (380, 150), (420, 176)], w=0.001, col=PAPER)
+    d.ellipse([120 * SS, 116 * SS, 400 * SS, 186 * SS], outline=INK, width=int(1.8 * SS))
+    ink(d, [(400, 138), (452, 116), (452, 186), (400, 166)], w=1.8)
+    dot(d, 162, 142, 3.2, INK)
+    txt(d, 156, 108, '丁　枕', 13, FADE)
+    ink(d, [(456, 150), (472, 150)], w=0.9, col=FADE)
+    txt(d, 478, 154, '丙　尾', 13, FADE, anchor='lm')
+    # 四名链
+    chain = [('蠑螈', 96), ('蜥蜴', 226), ('蝘蜓', 356), ('守宮', 486)]
+    for (nm, x) in chain:
+        box(d, x, 268, x + 104, 312, w=1.3, col=FADE)
+        txt(d, x + 52, 291, nm, 15, INK, True)
+    for x in (200, 330, 460):
+        ink(d, [(x, 290), (x + 26, 290)], w=1.0, col=FADE)
+    txt(d, 96, 340, '四名一鏈　節節相轉　尾落守宮', 11, FADE)
+    caption(d, 690, 96, '釋魚第十六　身有位', size=16)
+    seal(d, 690, 290)
+
+def sc_niao(d):
+    """017 释鸟：二足而羽/四足而毛，一道界。"""
+    # 禽（左）
+    d.ellipse([110 * SS, 132 * SS, 250 * SS, 208 * SS], outline=INK, width=int(1.8 * SS))
+    ink(d, [(110, 170), (66, 190), (60, 214), (104, 196)], w=1.6)
+    d.ellipse([238 * SS, 126 * SS, 274 * SS, 156 * SS], outline=INK, width=int(1.5 * SS))
+    dot(d, 258, 140, 2.4, INK)
+    ink(d, [(196, 206), (196, 248), (180, 262)], w=1.4)
+    ink(d, [(210, 206), (214, 248), (232, 262)], w=1.4)
+    txt(d, 176, 100, '二足而羽', 14, INK, True, anchor='mm')
+    # 界
+    ink(d, [(370, 84), (370, 300)], w=1.6, col=ZHE)
+    txt(d, 370, 72, '界', 16, ZHE, True)
+    # 兽（右）
+    ink(d, [(414, 196), (446, 168), (500, 158), (556, 166), (596, 188), (602, 214)], w=1.8)
+    ink(d, [(414, 196), (404, 174), (418, 164)], w=1.5)
+    ink(d, [(602, 214), (566, 202), (500, 196), (446, 196), (414, 196)], w=1.3, col=FADE)
+    for x in (448, 502, 556, 594):
+        ink(d, [(x, 199), (x + 3, 258)], w=1.4)
+    txt(d, 528, 100, '四足而毛', 14, INK, True, anchor='mm')
+    txt(d, 64, 300, '右掩左為雄　左掩右為雌', 11, FADE)
+    txt(d, 440, 300, '足有蹼者水禽　掌能縮者林禽', 11, FADE)
+    caption(d, 690, 96, '釋鳥第十七　禽獸之界', size=15)
+    seal(d, 690, 290)
+
+def sc_shou(d):
+    """018 释兽：一狼四名。"""
+    ink(d, [(124, 184), (140, 156), (158, 142), (196, 150), (250, 144), (318, 162), (344, 148), (360, 130)], w=2.0)
+    ink(d, [(124, 184), (136, 194), (168, 192), (250, 192), (318, 186), (344, 176)], w=1.2, col=FADE)
+    for x in (168, 200, 292, 320):
+        ink(d, [(x, 190), (x + 1, 256)], w=1.5)
+    dot(d, 146, 162, 2.4, INK)
+    box(d, 118, 96, 236, 126, w=1.2, col=FADE)
+    txt(d, 176, 113, '牡　貛', 12, INK, True, anchor='mm')
+    box(d, 372, 100, 492, 130, w=1.2, col=FADE)
+    txt(d, 432, 117, '牝　狼', 12, INK, True, anchor='mm')
+    box(d, 160, 282, 282, 312, w=1.2, col=FADE)
+    txt(d, 220, 299, '子　獥', 12, INK, True, anchor='mm')
+    box(d, 380, 232, 502, 262, w=1.2, col=FADE)
+    txt(d, 440, 249, '有力　迅', 12, INK, True, anchor='mm')
+    txt(d, 96, 356, '一獸四名　各據一端：性・齡・力', 11, FADE)
+    caption(d, 690, 96, '釋獸第十八　一獸四名', size=15)
+    seal(d, 690, 290)
+
+def sc_chu(d):
+    """019 释畜：生数为名，角有俯仰。"""
+    groups = [('豵', 3, 110, '生三'), ('師', 2, 240, '生二'), ('特', 1, 370, '生一')]
+    for (nm, k, x, note) in groups:
+        for i in range(k):
+            dot(d, x + i * 22, 200, 7, INK)
+            ink(d, [(x + i * 22 - 8, 200), (x + i * 22 - 9, 222)], w=1.0, col=FADE)
+            ink(d, [(x + i * 22 + 8, 200), (x + i * 22 + 9, 222)], w=1.0, col=FADE)
+        txt(d, x + (k - 1) * 11, 176, nm, 16, INK, True, anchor='mm')
+        txt(d, x + (k - 1) * 11, 244, note, 11, FADE, anchor='mm')
+    # 牛角一俯一仰
+    ink(d, [(520, 260), (556, 226), (596, 232)], w=1.6)
+    ink(d, [(520, 260), (556, 244), (596, 276)], w=1.6)
+    txt(d, 558, 296, '觭　角一俯一仰', 11, FADE, anchor='mm')
+    txt(d, 96, 300, '黑唇曰犉　黑喙曰驪', 11, FADE)
+    caption(d, 690, 96, '釋畜第十九　以數以角', size=15)
+    seal(d, 690, 290)
+
 SCENES = {1: sc_gui, 2: sc_yan, 3: sc_xun, 4: sc_qin, 5: sc_gong,
           6: sc_qi, 7: sc_yue, 8: sc_tian, 9: sc_di, 10: sc_qiu,
-          11: sc_shan, 12: sc_shui, 13: sc_cao, 14: sc_mu, 15: sc_chong}
+          11: sc_shan, 12: sc_shui, 13: sc_cao, 14: sc_mu, 15: sc_chong,
+          16: sc_yu, 17: sc_niao, 18: sc_shou, 19: sc_chu}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
