@@ -137,7 +137,9 @@ def build_pages(cnt, chs):
     # 待补
     pend = [it for it in items if not any(c['no'] == it['no'] and os.path.exists(os.path.join(K, '%03d.html' % c['no'])) for c in chs)]
     if not pend:
-        dbody = ('<h1>待补</h1><p style="text-align:center;color:#7C6D5C">十九篇已全部落齐。</p>')
+        dbody = ('<h1>待补</h1><div class="meta">导读 19／19 篇　·　逐条读本 0 条</div>'
+                 '<p style="text-align:center;color:#7C6D5C">十九篇导读已全部落齐，双图与田字格齐备。</p>'
+                 '<p style="text-align:center;color:#7C6D5C">下一阶段：一篇之内逐条读（一条一课，依原本次第，不跳条、不并条）。此列尚未开卷。</p>')
     else:
         dbody = ('<h1>待补</h1><div class="meta">已落 %d 篇／共 nineteen 篇</div><p>%s</p>'
                  % (19 - len(pend), '、'.join(it['name'] + '第' + it['num'] for it in pend)))
