@@ -228,7 +228,7 @@ def sc_tian(d):
     dot(d, 380, 262, 3.4)
     txt(d, 380, 284, '玉燭', 15, ZHE)
     txt(d, 380, 306, '四氣和', 11, FADE)
-    caption(d, 690, 110, '釋天第八　四時以象　四氣曰玉燭', size=15)
+    caption(d, 690, 96, '釋天第八　四時以象', size=16)
     seal(d, 690, 290)
 
 def sc_di(d):
