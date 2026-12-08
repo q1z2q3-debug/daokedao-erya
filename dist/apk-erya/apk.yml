@@ -48,9 +48,9 @@ jobs:
           ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Package artifact
-        run: cp dist/apk-erya/app/build/outputs/apk/debug/app-debug.apk "daokedao-erya-v1.0.2.apk"
+        run: cp dist/apk-erya/app/build/outputs/apk/debug/app-debug.apk "daokedao-erya-v1.0.3.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: daokedao-erya-apk
-          path: daokedao-erya-v1.0.2.apk
+          path: daokedao-erya-v1.0.3.apk

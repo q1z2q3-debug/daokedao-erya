@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("__PAPER__"));
+        root.setBackgroundColor(Color.parseColor("#F7F4EE"));
 
         web = new WebView(this);
         WebSettings s = web.getSettings();

@@ -3,8 +3,8 @@
   "out": "daokedao-erya",
   "package": "com.runze.daokedaoerya",
   "app_name": "道可道之尔雅",
-  "version_code": 1002,
-  "version_name": "1.0.2",
+  "version_code": 1003,
+  "version_name": "1.0.3",
   "docs": "docs",
   "entry": "index.html",
   "copy_files": [

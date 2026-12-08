@@ -9,7 +9,7 @@
 - 叙（说文之后，为什么读尔雅）：https://q1z2q3-debug.github.io/daokedao-erya/intro.html
 - 十九篇总目：https://q1z2q3-debug.github.io/daokedao-erya/mulu.html
 - 第一课：https://q1z2q3-debug.github.io/daokedao-erya/k/001.html
-- 安卓离线包：https://q1z2q3-debug.github.io/daokedao-erya/dl/daokedao-erya-v1.0.2.apk （2.6 MB，零权限、断网可读）
+- 安卓离线包：https://q1z2q3-debug.github.io/daokedao-erya/dl/daokedao-erya-v1.0.3.apk （2.6 MB，零权限、断网可读）
 - 仓库：https://github.com/q1z2q3-debug/daokedao-erya
 
 ## 底本与参校

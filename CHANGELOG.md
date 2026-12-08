@@ -1,3 +1,11 @@
+## v1.0.3　2026-12-08（7）　修闪退（第二处占位符 __PAPER__）
+
+- v1.0.2 仍闪退，真因换了一处：`MainActivity.java` 第 37 行 `Color.parseColor("__PAPER__")`，纸张色占位符同样未替换 —— `parseColor` 收到 `__PAPER__` 抛 `IllegalArgumentException: Unknown color`，崩在 `onCreate`，比类加载更早。
+- 教训：模板里的占位符不止 `__PACKAGE__` 一个。`build_apk.sh` 改为**通用**：替换 `__PACKAGE__`／`__PAPER__`，并在编译前扫 `__[A-Z][A-Z_]*__` 残留，有残留即拒绝出包、打印残留名。
+- 前置校验加两条：`dexdump` 里不得出现 `__PAPER__`／`__PACKAGE__` 字面；`strings classes.dex` 须见 `#F7F4EE`。
+- 包：`daokedao-erya-v1.0.3.apk`，versionCode 1003，2,739,174 B，SHA-256 `8506a0083cf32e543aa5d28a703330c0e2ffba226260acb9e2636e3ea2c7c0c9`。
+- v1.0.2 已撤（Release tag 删、书库 dl 撤）。
+
 ## v1.0.2　2026-12-08（6）　修闪退（包名占位符未替换）
 
 - 真因：模板 `MainActivity.java` 首行是 `package __PACKAGE__;`，出包时未替换，dex 里的类成了 `__PACKAGE__.MainActivity`，而 Manifest 声明 `com.runze.daokedaoerya.MainActivity` —— 类不存在，一开即 ClassNotFoundException 闪退。
